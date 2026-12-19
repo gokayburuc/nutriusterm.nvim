@@ -28,7 +28,8 @@ function M.setup(options)
 end
 
 function M.extend(options)
-	M.options = vim.tbl_deep_extend("force", {}, M.options, options or {})
+	M.options = vim.tbl_deep_extend("force", {}, M.options or defaults, options or {})
+	return M.options
 end
 
 M.setup()

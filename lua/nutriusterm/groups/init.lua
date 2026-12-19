@@ -3,6 +3,7 @@ local M = {}
 ---@param colors nutriusterm.Palette
 ---@param opts nutriusterm.Config
 function M.setup(colors, opts)
+	opts = opts or require("nutriusterm.config").options
 	local groups = {
 		Normal = { fg = colors.fg, bg = opts.transparent and "NONE" or colors.bg },
 		NormalFloat = { fg = colors.fg, bg = opts.styles.floats == "transparent" and "NONE" or colors.bg_dark },
