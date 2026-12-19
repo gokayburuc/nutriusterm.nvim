@@ -1,5 +1,7 @@
 # nutriusterm.nvim
 
+![screenshot](./img/neovim2.png)
+
 A _Neovim_ color scheme adapted with the Nutriusterm color palette, while maintaining the directory structure of `tokyonight.nvim`.
 
 
