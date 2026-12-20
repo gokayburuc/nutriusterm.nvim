@@ -28,6 +28,12 @@ function M.setup(opts)
 	opts = opts or config.options
 	local colors = vim.deepcopy(M.palette)
 
+	-- Subtle tinted heading surfaces derived from your existing palette
+	colors.markdown_h1_bg = colors.smoke_green
+	colors.markdown_h2_bg = colors.smoke_magenta
+	colors.markdown_h3_bg = colors.bg_highlight
+	colors.markdown_h4_bg = colors.bg_dark
+
 	if type(opts.on_colors) == "function" then
 		opts.on_colors(colors)
 	end

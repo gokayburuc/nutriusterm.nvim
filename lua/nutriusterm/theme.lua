@@ -17,8 +17,19 @@ function M.setup(opts)
 	vim.o.termguicolors = true
 	vim.g.colors_name = "nutriusterm"
 
+	-- for group, hl in pairs(highlights) do
+	-- 	vim.api.nvim_set_hl(0, group, hl)
+	-- end
+
 	for group, hl in pairs(highlights) do
-		vim.api.nvim_set_hl(0, group, hl)
+		if type(hl) == "table" then
+			local sanitized = vim.deepcopy(hl)
+			if sanitized.link then
+				-- Neovim rejects extra attributes alongside `link` in nvim_set_hl
+				sanitized = { link = sanitized.link }
+			end
+			vim.api.nvim_set_hl(0, group, sanitized)
+		end
 	end
 
 	if opts.terminal_colors then

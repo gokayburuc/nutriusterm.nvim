@@ -13,6 +13,25 @@ local defaults = {
 		sidebars = "dark",
 		floats = "dark",
 	},
+	markdown = {
+		enabled = true,
+		conceal_markers = true,
+		headings = {
+			[1] = { bold = true },
+			[2] = { bold = true },
+			[3] = { bold = true },
+			[4] = { bold = true },
+			[5] = { italic = true },
+			[6] = { italic = true },
+		},
+		integrations = {
+			render_markdown = true,
+		},
+	},
+	integrations = {
+		telescope = true,
+		snacks = true,
+	},
 	sidebars = { "qf", "vista_kind", "terminal", "packer", "nvim-tree", "neo-tree" },
 	---@type fun(colors: nutriusterm.Palette)
 	on_colors = function(colors) end,
